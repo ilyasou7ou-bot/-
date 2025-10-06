@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أدواتي اليومية - أدوات مفيدة للاستخدام اليومي</title>
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6b8cbc;
+            --accent-color: #ff7e5f;
+            --light-color: #f5f7fa;
+            --dark-color: #2d3e50;
+            --text-color: #333;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+        }
+
+        header h1 {
+            margin-bottom: 0.5rem;
+            font-size: 2.2rem;
+        }
+
+        header p {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            font-size: 1.1rem;
+        }
+
+        nav {
+            background-color: white;
+            padding: 1rem 0;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0 1rem;
+        }
+
+        .nav-btn {
+            background-color: var(--light-color);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .tool-section {
+            display: none;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tool-section.active {
+            display: block;
+        }
+
+        .tool-title {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-color);
+            font-size: 1.8rem;
+        }
+
+        .tool-description {
+            margin-bottom: 1.5rem;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .tool-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        input, select, textarea {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(74, 111, 165, 0.2);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        button.secondary {
+            background-color: var(--accent-color);
+        }
+
+        button.secondary:hover {
+            background-color: #ff9a7f;
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            border-right: 4px solid var(--primary-color);
+        }
+
+        .result h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .color-preview {
+            width: 100%;
+            height: 100px;
+            border-radius: var(--border-radius);
+            margin: 1rem 0;
+            border: 1px solid #ddd;
+        }
+
+        .copy-btn {
+            background-color: #28a745;
+            margin-top: 0.5rem;
+        }
+
+        .copy-btn:hover {
+            background-color: #34ce57;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .flex-row > * {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .ad-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1rem;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        .ad-placeholder {
+            background-color: #f0f0f0;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            color: #888;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+            }
+            
+            .flex-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>أدواتي اليومية</h1>
+        <p>مجموعة من الأدوات البسيطة والمفيدة للاستخدام اليومي - بدون تسجيل أو تحميل</p>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <button class="nav-btn active" data-tool="converter">محول الوحدات</button>
+            <button class="nav-btn" data-tool="counter">عداد الكلمات</button>
+            <button class="nav-btn" data-tool="password">مولد كلمات المرور</button>
+            <button class="nav-btn" data-tool="color">مولد الألوان</button>
+        </div>
+    </nav>
+
+    <div class="ad-container">
+        <div class="ad-placeholder">
+            مساحة إعلانية - Google AdSense
+        </div>
+    </div>
+
+    <main>
+        <!-- محول الوحدات -->
+        <section id="converter" class="tool-section active">
+            <h2 class="tool-title">محول الوحدات</h2>
+            <p class="tool-description">تحويل بين وحدات القياس المختلفة: الطول، الوزن، الحرارة، والعملات.</p>
+            
+            <div class="tool-content">
+                <div class="form-group">
+                    <label for="conversion-type">نوع التحويل:</label>
+                    <select id="conversion-type">
+                        <option value="length">الطول</option>
+                        <option value="weight">الوزن</option>
+                        <option value="temperature">الحرارة</option>
+                        <option value="currency">العملات</option>
+                    </select>
+                </div>
+                
+                <div class="flex-row">
+                    <div class="form-group">
+                        <label for="from-unit">من:</label>
+                        <select id="from-unit">
+                            <!-- سيتم ملؤه ديناميكيًا -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="to-unit">إلى:</label>
+                        <select id="to-unit">
+                            <!-- سيتم ملؤه ديناميكيًا -->
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="input-value">القيمة:</label>
+                    <input type="number" id="input-value" placeholder="أدخل القيمة">
+                </div>
+                
+                <button id="convert-btn">تحويل</button>
+                
+                <div class="result">
+                    <h3>النتيجة:</h3>
+                    <p id="conversion-result">-</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- عداد الكلمات -->
+        <section id="counter" class="tool-section">
+            <h2 class="tool-title">عداد الكلمات والنصوص</h2>
+            <p class="tool-description">احسب عدد الكلمات والحروف في النص الذي تكتبه.</p>
+            
+            <div class="tool-content">
+                <div class="form-group">
+                    <label for="text-input">النص:</label>
+                    <textarea id="text-input" rows="10" placeholder="اكتب النص هنا..."></textarea>
+                </div>
+                
+                <div class="result">
+                    <h3>الإحصائيات:</h3>
+                    <p>عدد الكلمات: <span id="word-count">0</span></p>
+                    <p>عدد الحروف (بما فيها المسافات): <span id="char-count-with-spaces">0</span></p>
+                    <p>عدد الحروف (بدون مسافات): <span id="char-count-no-spaces">0</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- مولد كلمات المرور -->
+        <section id="password" class="tool-section">
+            <h2 class="tool-title">مولد كلمات المرور</h2>
+            <p class="tool-description">أنشئ كلمات مرور قوية وعشوائية لحساباتك.</p>
+            
+            <div class="tool-content">
+                <div class="form-group">
+                    <label for="password-length">طول كلمة المرور:</label>
+                    <input type="number" id="password-length" min="6" max="50" value="12">
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="include-numbers" checked>
+                        تضمين أرقام
+                    </label>
+                    <label>
+                        <input type="checkbox" id="include-symbols" checked>
+                        تضمين رموز خاصة
+                    </label>
+                    <label>
+                        <input type="checkbox" id="include-uppercase" checked>
+                        تضمين أحرف كبيرة
+                    </label>
+                </div>
+                
+                <div class="flex-row">
+                    <button id="generate-password">إنشاء كلمة مرور</button>
+                    <button id="copy-password" class="copy-btn">نسخ كلمة المرور</button>
+                </div>
+                
+                <div class="result">
+                    <h3>كلمة المرور:</h3>
+                    <p id="password-result" style="font-family: monospace; font-size: 1.2rem;"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- مولد الألوان -->
+        <section id="color" class="tool-section">
+            <h2 class="tool-title">مولد الألوان HEX</h2>
+            <p class="tool-description">أنشئ ألوان HEX عشوائية لاستخدامها في التصميمات.</p>
+            
+            <div class="tool-content">
+                <button id="generate-color">إنشاء لون عشوائي</button>
+                
+                <div class="result">
+                    <h3>اللون:</h3>
+                    <div id="color-preview" class="color-preview"></div>
+                    <p>كود HEX: <span id="hex-code">#000000</span></p>
+                    <button id="copy-color" class="copy-btn">نسخ كود اللون</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="ad-container">
+        <div class="ad-placeholder">
+            مساحة إعلانية - Google AdSense
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2023 أدواتي اليومية - جميع الحقوق محفوظة</p>
+        <p>موقع مجاني يوفر أدوات مفيدة للاستخدام اليومي</p>
+    </footer>
+
+    <script>
+        // التنقل بين الأدوات
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // إزالة الفئة النشطة من جميع الأزرار
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // إضافة الفئة النشطة للزر المحدد
+                button.classList.add('active');
+                
+                // إخفاء جميع الأقسام
+                document.querySelectorAll('.tool-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // إظهار القسم المحدد
+                const toolId = button.getAttribute('data-tool');
+                document.getElementById(toolId).classList.add('active');
+            });
+        });
+
+        // محول الوحدات
+        const conversionTypes = {
+            length: {
+                units: ['متر', 'كيلومتر', 'سنتيمتر', 'مليمتر', 'قدم', 'بوصة', 'ياردة', 'ميل'],
+                factors: [1, 0.001, 100, 1000, 3.28084, 39.3701, 1.09361, 0.000621371]
+            },
+            weight: {
+                units: ['كيلوجرام', 'جرام', 'مليجرام', 'طن', 'باوند', 'أونصة'],
+                factors: [1, 1000, 1000000, 0.001, 2.20462, 35.274]
+            },
+            temperature: {
+                units: ['مئوية', 'فهرنهايت', 'كلفن'],
+                factors: [1, 1, 1] // سيتم التعامل معها بشكل خاص
+            },
+            currency: {
+                units: ['ريال سعودي', 'دولار أمريكي', 'يورو', 'جنيه إسترليني', 'ين ياباني'],
+                factors: [1, 0.27, 0.25, 0.21, 39.5] // أسعار تقريبية
+            }
+        };
+
+        const conversionTypeSelect = document.getElementById('conversion-type');
+        const fromUnitSelect = document.getElementById('from-unit');
+        const toUnitSelect = document.getElementById('to-unit');
+        const inputValue = document.getElementById('input-value');
+        const convertBtn = document.getElementById('convert-btn');
+        const conversionResult = document.getElementById('conversion-result');
+
+        // تحديث وحدات التحويل عند تغيير نوع التحويل
+        function updateUnits() {
+            const type = conversionTypeSelect.value;
+            const units = conversionTypes[type].units;
+            
+            // إفراغ القوائم الحالية
+            fromUnitSelect.innerHTML = '';
+            toUnitSelect.innerHTML = '';
+            
+            // إضافة الوحدات الجديدة
+            units.forEach(unit => {
+                const option1 = document.createElement('option');
+                option1.value = units.indexOf(unit);
+                option1.textContent = unit;
+                fromUnitSelect.appendChild(option1);
+                
+                const option2 = document.createElement('option');
+                option2.value = units.indexOf(unit);
+                option2.textContent = unit;
+                toUnitSelect.appendChild(option2);
+            });
+            
+            // تعيين الوحدات الافتراضية
+            if (type === 'temperature') {
+                toUnitSelect.value = 1; // فهرنهايت
+            } else {
+                toUnitSelect.value = 1; // ثاني وحدة في القائمة
+            }
+        }
+
+        // تحويل الوحدات
+        function convertUnits() {
+            const type = conversionTypeSelect.value;
+            const fromIndex = parseInt(fromUnitSelect.value);
+            const toIndex = parseInt(toUnitSelect.value);
+            const value = parseFloat(inputValue.value);
+            
+            if (isNaN(value)) {
+                conversionResult.textContent = 'يرجى إدخال قيمة صحيحة';
+                return;
+            }
+            
+            let result;
+            
+            if (type === 'temperature') {
+                // تحويل درجات الحرارة
+                const fromUnit = conversionTypes.temperature.units[fromIndex];
+                const toUnit = conversionTypes.temperature.units[toIndex];
+                
+                // التحويل إلى مئوية أولاً
+                let celsius;
+                if (fromUnit === 'مئوية') {
+                    celsius = value;
+                } else if (fromUnit === 'فهرنهايت') {
+                    celsius = (value - 32) * 5/9;
+                } else if (fromUnit === 'كلفن') {
+                    celsius = value - 273.15;
+                }
+                
+                // التحويل من مئوية إلى الوحدة المطلوبة
+                if (toUnit === 'مئوية') {
+                    result = celsius;
+                } else if (toUnit === 'فهرنهايت') {
+                    result = (celsius * 9/5) + 32;
+                } else if (toUnit === 'كلفن') {
+                    result = celsius + 273.15;
+                }
+            } else {
+                // تحويل الوحدات الأخرى
+                const fromFactor = conversionTypes[type].factors[fromIndex];
+                const toFactor = conversionTypes[type].factors[toIndex];
+                
+                // التحويل إلى الوحدة الأساسية أولاً، ثم إلى الوحدة المطلوبة
+                const baseValue = value / fromFactor;
+                result = baseValue * toFactor;
+            }
+            
+            conversionResult.textContent = `${value} ${conversionTypes[type].units[fromIndex]} = ${result.toFixed(4)} ${conversionTypes[type].units[toIndex]}`;
+        }
+
+        // تهيئة محول الوحدات
+        conversionTypeSelect.addEventListener('change', updateUnits);
+        convertBtn.addEventListener('click', convertUnits);
+        updateUnits(); // التهيئة الأولية
+
+        // عداد الكلمات
+        const textInput = document.getElementById('text-input');
+        const wordCount = document.getElementById('word-count');
+        const charCountWithSpaces = document.getElementById('char-count-with-spaces');
+        const charCountNoSpaces = document.getElementById('char-count-no-spaces');
+
+        function countText() {
+            const text = textInput.value;
+            
+            // عدد الكلمات
+            const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+            wordCount.textContent = words;
+            
+            // عدد الحروف مع المسافات
+            charCountWithSpaces.textContent = text.length;
+            
+            // عدد الحروف بدون مسافات
+            const noSpaces = text.replace(/\s/g, '').length;
+            charCountNoSpaces.textContent = noSpaces;
+        }
+
+        textInput.addEventListener('input', countText);
+
+        // مولد كلمات المرور
+        const passwordLength = document.getElementById('password-length');
+        const includeNumbers = document.getElementById('include-numbers');
+        const includeSymbols = document.getElementById('include-symbols');
+        const includeUppercase = document.getElementById('include-uppercase');
+        const generatePasswordBtn = document.getElementById('generate-password');
+        const copyPasswordBtn = document.getElementById('copy-password');
+        const passwordResult = document.getElementById('password-result');
+
+        function generatePassword() {
+            const length = parseInt(passwordLength.value);
+            const numbers = '0123456789';
+            const symbols = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            const lowercase = 'abcdefghijklmnopqrstuvwxyz';
+            const uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            
+            let chars = lowercase;
+            
+            if (includeUppercase.checked) chars += uppercase;
+            if (includeNumbers.checked) chars += numbers;
+            if (includeSymbols.checked) chars += symbols;
+            
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                const randomIndex = Math.floor(Math.random() * chars.length);
+                password += chars[randomIndex];
+            }
+            
+            passwordResult.textContent = password;
+        }
+
+        function copyPassword() {
+            const password = passwordResult.textContent;
+            if (password) {
+                navigator.clipboard.writeText(password).then(() => {
+                    alert('تم نسخ كلمة المرور إلى الحافظة');
+                });
+            }
+        }
+
+        generatePasswordBtn.addEventListener('click', generatePassword);
+        copyPasswordBtn.addEventListener('click', copyPassword);
+
+        // مولد الألوان
+        const generateColorBtn = document.getElementById('generate-color');
+        const copyColorBtn = document.getElementById('copy-color');
+        const colorPreview = document.getElementById('color-preview');
+        const hexCode = document.getElementById('hex-code');
+
+        function generateColor() {
+            const hex = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+            colorPreview.style.backgroundColor = hex;
+            hexCode.textContent = hex.toUpperCase();
+        }
+
+        function copyColor() {
+            const color = hexCode.textContent;
+            navigator.clipboard.writeText(color).then(() => {
+                alert('تم نسخ كود اللون إلى الحافظة');
+            });
+        }
+
+        generateColorBtn.addEventListener('click', generateColor);
+        copyColorBtn.addEventListener('click', copyColor);
+
+        // توليد لون أولي عند تحميل الصفحة
+        generateColor();
+    </script>
+</body>
+</html>
